@@ -1,0 +1,42 @@
+<footer class="apple-footer">
+    <div class="apple-container">
+        <div class="row g-4">
+            <div class="col-6 col-md-3">
+                <h4>Training</h4>
+                <ul>
+                    <li><a href="{% url 'training_programs:index' %}">Programs</a></li>
+                    <li><a href="{% url 'sessions:index' %}">Fitness Classes</a></li>
+                    <li><a href="{% url 'workouts:index' %}">Workouts</a></li>
+                    <li><a href="{% url 'progress:index' %}">Progress Records</a></li>
+                </ul>
+            </div>
+            <div class="col-6 col-md-3">
+                <h4>Community</h4>
+                <ul>
+                    <li><a href="{% url 'athletes:index' %}">Athletes</a></li>
+                    <li><a href="{% url 'coaches:index' %}">Coaches</a></li>
+                    <li><a href="{% url 'memberships:index' %}">Memberships</a></li>
+                </ul>
+            </div>
+            <div class="col-6 col-md-3">
+                <h4>Account</h4>
+                <ul>
+                    <li><a href="{% url 'accounts:login' %}">Login</a></li>
+                    <li><a href="{% url 'accounts:register' %}">Register</a></li>
+                    <li><a href="{% url 'core:dashboard' %}">Dashboard</a></li>
+                </ul>
+            </div>
+            <div class="col-6 col-md-3">
+                <h4>Cuspis Athlete Hub</h4>
+                <ul>
+                    <li><a href="{% url 'core:about' %}">About Us</a></li>
+                    <li><a href="{% url 'core:contact' %}">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="apple-footer-bottom d-flex flex-column flex-sm-row justify-content-between gap-2">
+            <span>Copyright &copy; 2026 Cuspis Athlete Hub. All rights reserved.</span>
+            <span>Athlete and Fitness Management Platform</span>
+        </div>
+    </div>
+</footer>

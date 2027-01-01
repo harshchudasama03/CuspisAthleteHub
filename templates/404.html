@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}Page Not Found | Cuspis Athlete Hub{% endblock %}
+
+{% block content %}
+<section class="section-white">
+    <div class="apple-container text-center" style="max-width: 600px;">
+        <h1 class="headline-lg mb-3">The page you&rsquo;re looking for can&rsquo;t be found.</h1>
+        <p class="body-lg mb-4">
+            Check the address for typos or head back to Cuspis Athlete Hub to explore our programs and classes.
+        </p>
+        <a href="{% url 'core:home' %}" class="btn-apple-primary">Return Home</a>
+    </div>
+</section>
+{% endblock %}

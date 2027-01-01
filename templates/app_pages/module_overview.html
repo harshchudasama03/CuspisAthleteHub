@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title }} | Cuspis Athlete Hub{% endblock %}
+
+{% block content %}
+<section class="section-white text-center">
+    <div class="apple-container" style="max-width: 720px;">
+        {% if eyebrow %}
+        <span class="apple-chip mb-3">{{ eyebrow }}</span>
+        {% endif %}
+        <h1 class="headline-display mb-3">{{ title }}</h1>
+        <p class="body-xl mb-0">{{ description }}</p>
+    </div>
+</section>
+
+<section class="section-muted">
+    <div class="apple-container">
+        {% if items %}
+        <div class="row g-4">
+            {% for item in items %}
+            <div class="col-md-4">
+                <div class="apple-card d-flex flex-column">
+                    {% if item.tag %}
+                    <div class="mb-3"><span class="apple-chip">{{ item.tag }}</span></div>
+                    {% endif %}
+                    <h2 class="headline-sm mb-2">{{ item.title }}</h2>
+                    {% if item.price %}
+                    <div class="price-figure mb-2">{{ item.price }}<span class="body-sm"> / month</span></div>
+                    {% endif %}
+                    <p class="body-sm mb-3 flex-grow-1">{{ item.description }}</p>
+                    {% if item.meta %}
+                    <div class="body-sm text-dark fw-medium mb-3">{{ item.meta }}</div>
+                    {% endif %}
+                    <a href="{% url cta_url_name|default:'accounts:register' %}" class="btn-apple-link btn-apple-link-sm">
+                        {{ cta_label|default:"Get started" }} &rsaquo;
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        {% if schedule_rows %}
+        <div class="apple-card mt-4 p-0 overflow-hidden">
+            <div class="table-responsive">
+                <table class="apple-table">
+                    <thead>
+                        <tr>
+                            <th>Class</th>
+                            <th>Day &amp; Time</th>
+                            <th>Coach</th>
+                            <th>Focus</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in schedule_rows %}
+                        <tr>
+                            <td class="fw-semibold">{{ row.class_name }}</td>
+                            <td>{{ row.time }}</td>
+                            <td>{{ row.coach }}</td>
+                            <td><span class="apple-chip">{{ row.focus }}</span></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="text-center mt-5">
+            <a href="{% url cta_url_name|default:'accounts:register' %}" class="btn-apple-primary me-2">
+                {{ cta_button|default:"Join Cuspis" }}
+            </a>
+            <a href="{% url 'core:contact' %}" class="btn-apple-secondary">Ask a Question</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

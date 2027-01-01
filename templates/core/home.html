@@ -1,0 +1,171 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Cuspis Athlete Hub &mdash; Train with clarity{% endblock %}
+
+{% block content %}
+<div class="announcement-bar">
+    Seasonal strength, conditioning, and mobility cohorts are open for enrollment.
+    <a href="{% url 'training_programs:index' %}">Explore programs &rsaquo;</a>
+</div>
+
+<section class="hero-apple">
+    <div class="apple-container">
+        <h1 class="headline-display mb-3">Train with clarity.</h1>
+        <p class="body-xl mx-auto mb-4" style="max-width: 640px;">
+            Cuspis Athlete Hub brings training programs, fitness classes, daily workouts, and personal fitness records into one calm, organized platform.
+        </p>
+        <div class="d-flex flex-wrap justify-content-center gap-3">
+            <a href="{% url 'training_programs:index' %}" class="btn-apple-primary">Explore Programs</a>
+            <a href="{% url 'accounts:register' %}" class="btn-apple-secondary">Create Account</a>
+        </div>
+
+        <div class="hero-image-frame">
+            <img
+                src="{% static 'images/hero-training.jpg' %}"
+                alt="Minimalist training essentials at Cuspis Athlete Hub"
+            >
+        </div>
+    </div>
+</section>
+
+<section class="section-muted">
+    <div class="apple-container">
+        <div class="text-center mb-5">
+            <h2 class="headline-lg mb-2">Training Programs</h2>
+            <p class="body-lg mx-auto mb-0" style="max-width: 580px;">
+                Structured tracks built by certified coaches for measurable strength, stamina, and recovery.
+            </p>
+        </div>
+
+        <div class="row g-4">
+            {% for program in featured_programs %}
+            <div class="col-md-4">
+                <div class="apple-card d-flex flex-column">
+                    <div class="d-flex flex-wrap gap-2 mb-3">
+                        <span class="apple-chip">{{ program.level }}</span>
+                        <span class="apple-chip">{{ program.duration }}</span>
+                    </div>
+                    <h3 class="headline-sm mb-2">{{ program.title }}</h3>
+                    <p class="body-md text-secondary mb-4 flex-grow-1">{{ program.description }}</p>
+                    <a href="{% url 'training_programs:index' %}" class="btn-apple-link btn-apple-link-sm">
+                        Learn more &rsaquo;
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section-white">
+    <div class="apple-container">
+        <div class="text-center mb-5">
+            <h2 class="headline-lg mb-2">Built for every role.</h2>
+            <p class="body-lg mx-auto mb-0" style="max-width: 580px;">
+                Athletes, coaches, and administrators share one streamlined space designed for focus.
+            </p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="apple-card-muted">
+                    <h3 class="headline-sm mb-2">Athletes</h3>
+                    <p class="body-sm mb-3">
+                        Browse training programs, reserve spots in live classes, follow assigned workouts, and maintain your personal fitness history.
+                    </p>
+                    <a href="{% url 'athletes:index' %}" class="btn-apple-link btn-apple-link-sm">
+                        Athlete experience &rsaquo;
+                    </a>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="apple-card-muted">
+                    <h3 class="headline-sm mb-2">Coaches</h3>
+                    <p class="body-sm mb-3">
+                        Coordinate workout schedules, run structured training sessions, and track how each athlete progresses week over week.
+                    </p>
+                    <a href="{% url 'coaches:index' %}" class="btn-apple-link btn-apple-link-sm">
+                        Meet the coaches &rsaquo;
+                    </a>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="apple-card-muted">
+                    <h3 class="headline-sm mb-2">Administrators</h3>
+                    <p class="body-sm mb-3">
+                        Keep athlete profiles, coach rosters, memberships, and training programs aligned without scattered spreadsheets.
+                    </p>
+                    <a href="{% url 'memberships:index' %}" class="btn-apple-link btn-apple-link-sm">
+                        View memberships &rsaquo;
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section-muted">
+    <div class="apple-container">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-6">
+                <h2 class="headline-md mb-3">Everything your training week requires.</h2>
+                <p class="body-lg mb-4">
+                    From booking your next conditioning class to reviewing benchmark lifts, every tool sits quietly where you expect it.
+                </p>
+                <div class="d-flex flex-wrap gap-3">
+                    <a href="{% url 'sessions:index' %}" class="btn-apple-primary">View Class Schedule</a>
+                    <a href="{% url 'workouts:index' %}" class="btn-apple-secondary">Explore Workouts</a>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="apple-card">
+                    <ul class="apple-row-list">
+                        <li class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <div class="fw-semibold">Fitness Classes</div>
+                                <div class="body-sm">Morning and evening coached sessions</div>
+                            </div>
+                            <a href="{% url 'sessions:index' %}" class="btn-apple-link btn-apple-link-sm">View &rsaquo;</a>
+                        </li>
+                        <li class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <div class="fw-semibold">Guided Workouts</div>
+                                <div class="body-sm">Strength, tempo, and recovery plans</div>
+                            </div>
+                            <a href="{% url 'workouts:index' %}" class="btn-apple-link btn-apple-link-sm">View &rsaquo;</a>
+                        </li>
+                        <li class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <div class="fw-semibold">Progress Records</div>
+                                <div class="body-sm">Personal bests, consistency, and coach notes</div>
+                            </div>
+                            <a href="{% url 'progress:index' %}" class="btn-apple-link btn-apple-link-sm">View &rsaquo;</a>
+                        </li>
+                        <li class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <div class="fw-semibold">Flexible Memberships</div>
+                                <div class="body-sm">Essential, Performance, and Coaching Plus</div>
+                            </div>
+                            <a href="{% url 'memberships:index' %}" class="btn-apple-link btn-apple-link-sm">View &rsaquo;</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section-white text-center">
+    <div class="apple-container" style="max-width: 680px;">
+        <h2 class="headline-lg mb-3">Ready to begin?</h2>
+        <p class="body-lg mb-4">
+            Create your Cuspis Athlete Hub account or reach out to our coaching desk with any questions.
+        </p>
+        <div class="d-flex flex-wrap justify-content-center gap-3">
+            <a href="{% url 'accounts:register' %}" class="btn-apple-primary">Join Cuspis</a>
+            <a href="{% url 'core:contact' %}" class="btn-apple-link align-self-center ms-2">Contact us &rsaquo;</a>
+        </div>
+    </div>
+</section>
+{% endblock %}
